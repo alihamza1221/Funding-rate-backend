@@ -24,7 +24,7 @@ const alertStore = new Map();
 const knownSymbols = new Set();
 
 // Default symbols to always show
-const DEFAULT_SYMBOLS = ['BTC', 'ETH', 'BNB', 'SOL', 'SUI', 'XRP'];
+const DEFAULT_SYMBOLS = ['BTCUSDT.P', 'ETHUSDT.P', 'BNBUSDT.P', 'SOLUSDT.P', 'SUIUSDT.P', 'XRPUSDT.P'];
 DEFAULT_SYMBOLS.forEach(s => knownSymbols.add(s));
 
 // Settings
@@ -138,11 +138,8 @@ app.post('/api/cvd-alerts', (req, res) => {
       return res.status(400).json({ error: 'symbol and timeframe are required' });
     }
 
-    // Normalize symbol (extract base like BTC from BTCUSDT, BTC/USDT PERPETUAL, etc.)
-    const normalizedSymbol = symbol
-      .replace(/\/?(USDT|USD|BUSD|PERPETUAL| PERPETUAL)/gi, '')
-      .replace(/\//g, '')
-      .toUpperCase();
+    // Use exact symbol as provided (just uppercase it)
+    const normalizedSymbol = symbol.toUpperCase();
     
     const key = `${normalizedSymbol}-${timeframe}`;
     
@@ -231,11 +228,8 @@ app.post('/webhook', (req, res) => {
       return res.status(400).json({ error: 'symbol and timeframe are required' });
     }
 
-    // Normalize symbol (extract base like BTC from BTCUSDT, BTC/USDT PERPETUAL, etc.)
-    const normalizedSymbol = symbol
-      .replace(/\/?(USDT|USD|BUSD|PERPETUAL| PERPETUAL)/gi, '')
-      .replace(/\//g, '')
-      .toUpperCase();
+    // Use exact symbol as provided (just uppercase it)
+    const normalizedSymbol = symbol.toUpperCase();
 
     const key = `${normalizedSymbol}-${timeframe}`;
 
