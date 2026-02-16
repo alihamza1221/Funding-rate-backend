@@ -132,6 +132,7 @@ app.post('/api/cvd-alerts', (req, res) => {
       pivot2,
       isDivWithSweep,
       previous_session,
+      exchange,
     } = body;
 
     if (!symbol || !timeframe) {
@@ -156,6 +157,7 @@ app.post('/api/cvd-alerts', (req, res) => {
       pivot1: parseFloat(pivot1) || 0,
       pivot2: parseFloat(pivot2) || 0,
       message: message || '',
+      exchange: exchange ? exchange.toUpperCase() : '',
       receivedAt: Date.now(),
     };
 
@@ -221,6 +223,7 @@ app.post('/webhook', (req, res) => {
       pivot2,
       isDivWithSweep,
       previous_session,
+      exchange,
     } = body;
 
     if (!symbol || !timeframe) {
@@ -246,6 +249,7 @@ app.post('/webhook', (req, res) => {
       pivot1: parseFloat(pivot1) || 0,
       pivot2: parseFloat(pivot2) || 0,
       message: message || '',
+      exchange: exchange ? exchange.toUpperCase() : '',
       receivedAt: Date.now(),
     };
 
